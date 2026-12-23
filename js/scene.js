@@ -17,6 +17,17 @@
       '<rect class="s" x="-26" y="-70" width="52" height="62"/>' +
       '<path d="M-26 -49H26M-26 -29H26M-9 -70V-8M9 -70V-8"/>' },
 
+    robot: { top: -108, svg:
+      '<circle class="s" cx="-24" cy="-17" r="17"/><circle cx="-24" cy="-17" r="4"/>' +
+      '<rect class="s" x="-52" y="-42" width="66" height="7"/>' +
+      '<rect class="s" x="-44" y="-52" width="30" height="8"/>' +
+      '<path d="M-40 -52C-34 -78 -6 -76 4 -48M-30 -52C-22 -68 -8 -66 -2 -46"/>' +
+      '<rect class="s" x="14" y="-100" width="10" height="98"/>' +
+      '<circle class="s" cx="19" cy="-101" r="7"/>' +
+      '<path d="M26 -101V-34"/>' +
+      '<rect class="s" x="24" y="-40" width="6" height="22"/>' +
+      '<rect class="s" x="32" y="-44" width="28" height="28"/><path d="M38 -38h16v16h-16zM43 -33h6v6h-6z"/>' },
+
     hook: { top: -110, svg:
       '<rect class="s" x="-44" y="-10" width="88" height="10"/>' +
       '<path d="M-34 -10V-110H24V-98"/>' +

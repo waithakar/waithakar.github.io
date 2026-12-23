@@ -19,17 +19,20 @@
 window.SITE = {
   name: "Isaac Waithaka",
   role: "Mechanical engineering senior, University of Washington Tacoma",
-  intro: "I design parts in CAD, check them by hand and with FEA, then build and measure them.",
-  goal: "Looking for a new graduate mechanical engineering role in clean energy hardware, starting June 2027.",
+  intro: "I design parts, check them by hand and with FEA, then build them, measure them, and sometimes teach them to drive.",
+  goal: "Looking for a summer 2027 internship or a new graduate mechanical engineering role starting June 2027.",
   email: "issaka25473@gmail.com",
   links: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/isaac-waithaka" },
     { label: "GitHub", url: "https://github.com/waithakar" }
   ],
 
-  // To add a resume button, put your PDF in the assets folder and write its path here,
-  // for example: resume: "assets/Isaac_Waithaka_Resume.pdf",
-  resume: "",
+  // The resume button. Replace the PDF in the assets folder to update it.
+  // resume.html builds the same page from the "sheet" block at the bottom of this file.
+  resume: "assets/Isaac_Waithaka_Resume.pdf",
+
+  // Optional: a photo of you for the About section, for example "assets/isaac.jpg"
+  photo: "",
 
   // The title block next to your name. Add or remove rows freely.
   facts: [
@@ -42,8 +45,8 @@ window.SITE = {
   ],
 
   // Footer title block. Bump the revision letter when you make a big update.
-  revision: "C, November 2026",
-  footnote: "Figures are from my course reports. Build photos of the printed gearbox and machined parts are coming.",
+  revision: "D, December 2026",
+  footnote: "Figures are from my course reports and team repositories. The 3D shop and the interactive labs on this page were built with AI assistance (Claude).",
 
   stations: [
 
@@ -57,7 +60,7 @@ window.SITE = {
       tag: "Senior capstone",
       status: "Design in progress",
       title: "Alder Dam intake gate crane redesign",
-      meta: "Team project for Tacoma Public Utilities, fall 2026 to spring 2027",
+      meta: "Team of 4 for Tacoma Public Utilities, with a faculty and an industry advisor, fall 2026 to spring 2027",
       tiles: [
         ["50 MW", "Alder Dam hydro plant, Tacoma Power"],
         ["3", "machinery systems: trolley, hoist, travel drive"],
@@ -69,8 +72,10 @@ window.SITE = {
       ],
       listTitle: "My part so far",
       list: [
+        "Working the hoist calculations: motor horsepower, gear reducer, wire rope, and rope drum.",
         "Testing whether our industry advisor's SolidWorks weldment library works for the trolley's structural frame layout."
       ],
+      lab: "hoist",
       note: "The SolidWorks model and drawings go up here once the design is final in 2027. The crane at the top of this page is a nod to this project.",
       specs: [
         ["Site", "Alder Dam, 50 MW hydro plant (Tacoma Power)"],
@@ -78,6 +83,50 @@ window.SITE = {
         ["Trolley design", "Frame and travel drive machinery"],
         ["Deliverables", "Drawings, calculations, analysis, small scale prototype"],
         ["Timeline", "Fall 2026 to spring 2027"]
+      ]
+    },
+
+    {
+      id: "robot",
+      group: "Projects",
+      station: "Cube robot",
+      machine: "robot",
+      tag: "TME 441",
+      title: "A robot that finds, lifts, carries, and flips cubes on its own",
+      meta: "Mechatronics, team of 3 with Nestor Castro and Mark Medina, fall 2026. I co-developed the main robot code and wrote the Bluetooth driving code.",
+      tiles: [
+        ["3 of 3", "cubes cleared, up from 1 of 3 earlier the same day"],
+        ["0.3°", "heading error over 150 cm, down from about 4°"],
+        ["0.8°", "mean aim error over 12 tags"],
+        ["40 ms", "wheel speed rise time, down from 250 ms"]
+      ],
+      text: [
+        "Two to four tagged cubes sit in a 150 x 150 cm pen. The robot has to find each one with a camera, pick it up, carry it past the nearest wall, turn it upside down, and drive back to where it started, with nobody touching it.",
+        "It runs on an Arduino Mega with encoder wheels, a HuskyLens camera, sonar, and a 3D printed forklift that uses a string spool to lift and a rack and pinion jaw to grip."
+      ],
+      lab: "mission",
+      list: [
+        "The first full mission cleared one cube of three. We fixed missed detections by scanning while turning, reset the list of finished tags before each run, and added limited retries. The next version cleared all three and came home about 10 cm off.",
+        "Added feedforward to the wheel speed controller from motor test data (R squared 0.97), then a speed ramp and heading hold so the robot drives straight.",
+        "Calibrated a pinhole camera model so one AprilTag gives range, heading, and how far the cube is turned.",
+        "Flips the cube without spinning it in the air: ledges raise one edge past 45 degrees and gravity finishes the tip. Twice makes it upside down.",
+        "Bluetooth driving over UART at 115200 baud: a non blocking loop, a 300 ms release timeout, and a 10 second safety stop. The team also loaded new code wirelessly."
+      ],
+      note: "Built on starter code from our instructor, Dr. Matthew Ford, with AI assistance. Code: <a href=\"https://github.com/waithakar/tme441-milestone-4\">autonomous mission</a>, <a href=\"https://github.com/waithakar/tme441-milestone-3\">forklift</a>, <a href=\"https://github.com/waithakar/HC-05_Bluetoothmodule\">Bluetooth driving</a>.",
+      specs: [
+        ["Controller", "Arduino Mega 2560, C++ in five modules"],
+        ["Sensing", "HuskyLens 2 camera, HC-SR04 sonar, wheel encoders"],
+        ["Position", "Dead reckoning every 20 ms, 64.96 ticks/cm"],
+        ["Lift", "28BYJ-48 stepper, string spool, 120 mm carry height"],
+        ["Gripper", "SG90 servo, rack and pinion jaws"],
+        ["Final test", "Dec 14, 2026: two rotated cubes, all stages successful"]
+      ],
+      figures: [
+        { video: "assets/robot-demo.mp4", poster: "assets/robot-demo-poster.jpg", alt: "Time lapse of the robot clearing cubes from the taped pen", caption: "Development test on December 10, 2026, time lapse, no sound." },
+        { src: "assets/robot-side.jpg", alt: "Side view of the robot: acrylic chassis, large wheels, wiring, and brown printed mast", caption: "Side: chassis, Mega, and printed mast.", half: true, cover: true },
+        { src: "assets/robot-front.jpg", alt: "Front view of the forklift with string spool, carriage, and jaws", caption: "Front: spool, carriage, and jaws.", half: true, cover: true },
+        { src: "assets/robot-top.jpg", alt: "Top view of the robot with the Arduino Mega, breadboard, and camera", caption: "Top: Mega, breadboard, and camera.", half: true, cover: true },
+        { src: "assets/robot-hc05.jpg", alt: "HC-05 Bluetooth module mounted under the chassis", caption: "HC-05 module for wireless driving and uploads.", half: true, cover: true }
       ]
     },
 
@@ -98,6 +147,7 @@ window.SITE = {
       text: [
         "The hook is the load path between a patient lift's boom and the sling, hung between two 0.5 in pins 4 in apart. It had to carry 500 lbf with a safety factor of 2 and stay stiffer than 1,000 lbf/in, cut from 0.25 in nylon, aluminum, or acrylic plate."
       ],
+      lab: "hook",
       list: [
         "Treated the critical section as a tie plus a beam in bending and solved for its depth with a MATLAB root finder (h = 0.613 in).",
         "Ran the same geometry in SolidWorks Simulation: 24.9 ksi against 22.5 ksi by hand, a 10.7% gap we traced to the curved, irregular section. Raised h to 0.67 in to keep the safety factor.",
@@ -121,7 +171,9 @@ window.SITE = {
           caption: "Team concepts 1 to 4. Concept 4 tapers so the section is deepest where the moment peaks."
         },
         { src: "assets/hook-fea-stress.jpg", alt: "Von Mises stress plot of the final hook under 500 lbf", caption: "Von Mises stress, final design, 500 lbf. Peak on the inner curve, where hand calculations predicted.", half: true },
-        { src: "assets/hook-matlab-h.jpg", alt: "MATLAB plot of the stress function crossing zero at h equals 0.613 inches", caption: "MATLAB root finding for the section depth h.", half: true }
+        { src: "assets/hook-matlab-h.jpg", alt: "MATLAB plot of the stress function crossing zero at h equals 0.613 inches", caption: "MATLAB root finding for the section depth h.", half: true },
+        { src: "assets/hook-drawing.jpg", alt: "Dimensioned front and side views of the final hook", caption: "Final design, 0.50 in thick.", half: true },
+        { src: "assets/hook-displacement.jpg", alt: "Displacement plot of the final hook under 500 lbf", caption: "Vertical displacement at 500 lbf, used for the stiffness check.", half: true }
       ]
     },
 
@@ -142,6 +194,7 @@ window.SITE = {
       text: [
         "A three stage planetary gearbox for a robotic elbow joint, driven by a 100 W motor at 4,000 RPM and packed into a 5 x 5 x 5 in envelope."
       ],
+      lab: "gears",
       list: [
         "Sized each planetary stage, modeled the gears in SolidWorks, and 3D printed PLA prototypes.",
         "Ran tolerance studies on the printed gears that set ±0.1 mm backlash so the stages meshed in the assembled joint.",
@@ -176,6 +229,7 @@ window.SITE = {
       text: [
         "A three part aluminum multitool (jaw, bottle opener arm, slotted driver arm) cut on CNC and manual mills and joined with press fit pins, and a steel plumb bob turned on a lathe with a 30 degree taper and a tapped 3/8-16 UNC blind hole."
       ],
+      lab: "inspection",
       list: [
         "Inspected 28 features with calipers, micrometers, gauge pins, and a dial indicator. 8 were out of tolerance.",
         "Traced the flatness and parallelism misses to the mill table setup, and to measuring only at the end, when it was too late for a corrective pass.",
@@ -208,14 +262,14 @@ window.SITE = {
         ["15 vs 80%", "infill settings compared"]
       ],
       text: [
-        "Can a phone microphone tell two print settings apart? I recorded a Bambu A1 printing the same 40 x 20 x 10 mm prism at 15% and 80% infill, from 1 m away at 44 kHz, then analyzed the audio in MATLAB and Python."
+        "Can a phone microphone tell two print settings apart? I recorded a Bambu A1 printing the same 40 x 20 x 10 mm prism at 15% and 80% infill, from 1 m away at 44 kHz, then compared the two recordings with a Python notebook provided by our instructor."
       ],
+      lab: "sound",
       list: [
         "Compared the runs with FFT magnitude spectra, power spectral density, 1/3 octave band levels, and spectrograms.",
         "The 80 to 125 Hz bands stayed strong in both runs. At 80% infill, the 315 Hz band became dominant, consistent with constant back and forth infill motion exciting a mid frequency resonance.",
         "Next step: more trials, and pairing audio with accelerometer data to tie each band to an axis of motion."
       ],
-      scope: true,
       figures: [
         { src: "assets/acoustic-octave-15.jpg", alt: "One third octave band levels at 15 percent infill", caption: "1/3 octave band levels, 15% infill.", half: true },
         { src: "assets/acoustic-octave-80.jpg", alt: "One third octave band levels at 80 percent infill with a tall 315 hertz band", caption: "80% infill. The 315 Hz band rises to the top.", half: true }
@@ -232,18 +286,23 @@ window.SITE = {
       meta: "Fluid Mechanics, solo report",
       tiles: [
         ["5", "breakwater shapes, 3D printed"],
-        ["3", "next steps: wave flume, wake imaging, CFD"]
+        ["6", "flow tests, one shape run both ways up"]
       ],
       text: [
         "Five 3D printed breakwater geometries (semicircular, arc end, quarter circle, bumped, and cut faces) tested one at a time in a dye injected laminar flow flume, mounted in the same place and orientation for a fair comparison."
       ],
+      lab: "flume",
       list: [
         "Concave faces formed compact, intense recirculation zones. Bumped and cut faces spread the disturbance along the slope, like the rough armor on rubble mound breakwaters.",
         "Stated the limits plainly: steady laminar flow is not waves, so the next steps are a wave flume, image based wake measurements, and CFD."
       ],
       figures: [
-        { src: "assets/flume-semicircle.jpg", alt: "Dye streamlines splitting around a yellow semicircular model", caption: "Semicircular model: flow splits and recirculates inside the curve." },
-        { src: "assets/flume-bumps.jpg", alt: "Dye flow over a sloped model with spherical bumps", caption: "Bumped slope: smaller disturbances spread along the face." }
+        { src: "assets/flow-semicircle.jpg", alt: "Dye splitting around a yellow semicircular model", caption: "Semicircle: flow splits and recirculates inside the curve.", half: true, cover: true },
+        { src: "assets/flow-quarter-top.jpg", alt: "Dye around a quarter circle model with the curve at the top", caption: "Quarter circle, curve up: a compact swirl near the top.", half: true, cover: true },
+        { src: "assets/flow-arc.jpg", alt: "Dye lines following an arc shaped face", caption: "Arc end: flow stays attached and turns gradually.", half: true, cover: true },
+        { src: "assets/flow-quarter-bottom.jpg", alt: "Dye around a quarter circle model with the curve at the bottom", caption: "Quarter circle, curve down: the disturbance moves down.", half: true, cover: true },
+        { src: "assets/flow-bumps.jpg", alt: "Dye over a sloped face with bumps", caption: "Bumps: small disturbances spread along the face.", half: true, cover: true },
+        { src: "assets/flow-cuts.jpg", alt: "Dye over a sloped face with rounded cuts", caption: "Cut faces: similar spread, turned downward.", half: true, cover: true }
       ]
     },
 
@@ -280,7 +339,7 @@ window.SITE = {
           org: "University of Washington Tacoma",
           text: "GPA 3.76. Member of the UWT Engineering Club.",
           list: [
-            "Relevant coursework: Mechanical Design I and II, Materials Science, Fluid Mechanics, Thermodynamics, Power Plant Engineering, Computer Modeling, Machining",
+            "Relevant coursework: Mechanical Design I and II, Materials Science, Fluid Mechanics, Thermodynamics, Heat Transfer, Power Plant Systems, Mechatronics, Computer Modeling, Machining",
             "Topics covered: bolted joints and fasteners, thin wall pressure vessels, pumps, piping, and heat exchangers, fuel cells and electrolysis"
           ]
         },
@@ -301,7 +360,8 @@ window.SITE = {
       machine: "toolboard",
       title: "Skills and credentials",
       groups: [
-        { title: "CAD and analysis", text: "SolidWorks parts, assemblies, drawings, weldments, and Simulation. Fusion 360 (basic). MATLAB, Simulink, Python, C++, Excel." },
+        { title: "CAD and analysis", text: "SolidWorks parts, assemblies, drawings, weldments, and Simulation. Fusion 360 (basic), AutoCAD (learning). MATLAB, Simulink, Python, Excel." },
+        { title: "Robotics and controls", text: "C++ on Arduino Mega and ESP32, PID and feedforward control, encoder dead reckoning, camera calibration, AprilTags, UART and Bluetooth, stepper and servo motors." },
         { title: "Shop and inspection", text: "CNC and manual mill, lathe, FDM 3D printing, drilling and tapping. Calipers, micrometers, dial indicator, gauge pins." },
         { title: "Methods", text: "GD&T drawings, tolerance analysis, design for manufacturing, checking FEA against hand calculations, root cause analysis." },
         { title: "Certifications", text: "SolidWorks CSWA exam, Part 2 passed. MathWorks Simulink Onramp and Signal Processing Onramp." },
@@ -323,6 +383,12 @@ window.SITE = {
         ["5", "new staff trained on safety protocols"]
       ],
       entries: [
+        {
+          when: "Spring 2027",
+          title: "Incoming Intern",
+          org: "Toray Composite Materials America, Tacoma, WA",
+          text: "Through the IACMI internship program in composites and advanced manufacturing."
+        },
         {
           when: "July 2023 to present",
           title: "Direct Support Professional",
@@ -357,5 +423,45 @@ window.SITE = {
       contact: true
     }
 
-  ]
+  ],
+
+  /* ===================== ONE PAGE RESUME ===================== */
+  // resume.html lays this out on one letter page. After you edit it, open resume.html,
+  // print to PDF, and save over assets/Isaac_Waithaka_Resume.pdf.
+  sheet: {
+    headline: "Mechanical Engineering Student, Class of 2027",
+    place: "Tacoma, WA (open to relocation)",
+    summary: "Mechanical engineering senior (B.S. June 2027, 3.76 GPA) seeking internships and entry level mechanical engineering roles. I take work from CAD and hand calculations to built and tested hardware: an FEA checked aluminum lift hook, 3D printed planetary gears, machined parts inspected to GD&T drawings, and an autonomous cube handling robot.",
+    education: [
+      ["B.S. Mechanical Engineering, University of Washington Tacoma", "Expected June 2027", "GPA 3.76. Mechanical Design I and II, Mechatronics, Materials Science, Fluid Mechanics, Thermodynamics, Heat Transfer, Power Plant Systems"],
+      ["A.S. Mechanical Engineering, Tacoma Community College", "June 2024", ""]
+    ],
+    projects: [
+      ["Alder Dam Intake Gate Crane Redesign, team of 4", "Senior capstone for Tacoma Public Utilities, in progress", [
+        "Redesigning the trolley, hoist, and travel drive of the intake gate crane at Tacoma Power's 50 MW Alder Dam as a plug and play replacement, with drawings, calculations, and a small scale prototype.",
+        "Working the hoist calculations (motor horsepower, reducer, wire rope, drum) and testing a SolidWorks weldment library for the trolley frame."]],
+      ["Autonomous Cube Handling Robot, team of 3", "TME 441 Mechatronics, fall 2026", [
+        "Co-developed C++ code for a robot that finds, lifts, carries, and flips tagged cubes; went from 1 of 3 to 3 of 3 cubes cleared in one day by fixing missed detections and adding retries.",
+        "Cut heading drift on a 150 cm drive from about 4 degrees to 0.3 with encoder dead reckoning, a speed ramp, and heading hold."]],
+      ["Patient Lift Hook, team of 4", "TME 341 Mechanical Design I", [
+        "Cut hook mass 38% while holding a 2.03 safety factor at 500 lbf across four 6061-T6 concepts in SolidWorks Simulation; hand calculations agreed with FEA within 10.7%."]],
+      ["Robotic Elbow Planetary Gearbox, team of 9", "TME 342 Mechanical Design II", [
+        "Led the three person gear team on a 3 stage, 80:1 gearbox (100 W, 4,000 RPM input); set ±0.1 mm backlash so printed stages meshed, and checked AGMA 2001-D04 safety factors in MATLAB."]],
+      ["Multitool and Plumb Bob, solo", "TME 345 Machining", [
+        "Machined from GD&T drawings on CNC and manual mills and a lathe; inspected 28 features, found 8 out of tolerance, and traced each to a cause."]],
+      ["Also", "", ["Acoustic signature of 3D print infill (315 Hz band separates 15% from 80%), breakwater flume study, materials testing lab, ESP32 self balancing robot (in progress)."]]
+    ],
+    work: [
+      ["Incoming Intern, Toray Composite Materials America, Tacoma, WA (IACMI internship program)", "Spring 2027", []],
+      ["Direct Support Professional, Ambitions of Washington, Tacoma, WA", "July 2023 to present", [
+        "Follow fire safety, seizure response, medication, and emergency protocols on day and overnight shifts and write incident reports; trained about five new staff while carrying a full time engineering course load."]]
+    ],
+    skills: [
+      ["CAD and analysis", "SolidWorks (assemblies, drawings, weldments, Simulation), Fusion 360 (basic), AutoCAD (learning), MATLAB, Simulink, Python, C++, Excel"],
+      ["Shop and inspection", "CNC and manual mill, lathe, FDM 3D printing, tapping, calipers, micrometers, dial indicator, gauge pins"],
+      ["Robotics", "PID and feedforward control, dead reckoning, camera calibration, Arduino, ESP32, encoders, steppers, servos"],
+      ["Certifications", "SolidWorks CSWA exam, Part 2 passed; MathWorks Simulink Onramp; MathWorks Signal Processing Onramp"],
+      ["Languages", "English and Swahili, both fluent"]
+    ]
+  }
 };

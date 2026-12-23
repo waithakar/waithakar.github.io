@@ -2,19 +2,22 @@
 
 Live at **https://waithakar.github.io**
 
-The site is a night machine shop with an overhead crane. Every project or section is a machine on the shop floor (a "station") and a section on the page. Visitors drive the crane with the yellow pendant, the arrow keys, or by tapping a machine, or they can just scroll.
+The site is a 3D machine shop at night with an overhead crane. Every project or section is a machine on the shop floor (a "station") and a section on the page. Visitors drive the crane with the yellow pendant, the arrow keys, or by tapping a machine, or they can just scroll. "Flat drawing" switches to the 2D elevation, which is also what loads on devices without 3D support.
 
 ## The one file you edit
 
-**`content.js`** holds every word on the site. You never need to open the other files to change content.
+**`content.js`** holds the words on the site. You never need to open the other files to change content.
 
 | File | What it is | Edit it? |
 |---|---|---|
-| `content.js` | All your text, numbers, links, and figures | Yes |
-| `assets/` | Images and your resume PDF | Add files here |
+| `content.js` | All your text, numbers, links, figures, and the resume sheet | Yes |
+| `assets/` | Images, video, and your resume PDF | Add files here |
+| `resume.html` | One page resume, built from `sheet` in `content.js` | No |
 | `index.html` | Page frame and the pendant | Rarely |
 | `css/site.css` | Colors, fonts, layout | Only for design changes |
-| `js/scene.js` | The crane and machine drawings | Only to add a new machine drawing |
+| `js/bay3d.js` | The 3D shop and its machines | Only to add a new 3D machine |
+| `js/scene.js` | The flat drawing and the small station icons | Only to add a new flat machine |
+| `js/labs.js` | The interactive labs, including their numbers and notes | Only to change a lab |
 | `js/app.js` | Builds the page and runs the crane | No |
 
 To preview on your computer, double click `index.html`. It opens in your browser with no setup.
@@ -43,11 +46,33 @@ figures: [
 ]
 ```
 
-Add `half: true` to put two images side by side. Use `images: [...]` inside one figure for a row of small pictures (see the `hook` block). When the photos arrive, delete the `placeholder` line from that station.
+Add `half: true` to put two images side by side, and `cover: true` to fill the frame with a photo. Use `images: [...]` inside one figure for a row of small pictures (see the `hook` block). When the photos arrive, delete the `placeholder` line from that station.
 
-## Add your resume button
+## Add a video
 
-Put the PDF in `assets`, then set `resume: "assets/Isaac_Waithaka_Resume.pdf",` near the top of `content.js`.
+Use `{ video: "assets/run.mp4", poster: "assets/run.jpg", alt: "...", caption: "..." }` as a figure. Keep the MP4 under about 5 MB.
+
+## Update your resume
+
+1. Edit the `sheet` block at the bottom of `content.js`.
+2. Open `resume.html`, print it, and choose Save as PDF.
+3. Save it over `assets/Isaac_Waithaka_Resume.pdf`.
+
+Your phone number is left off on purpose, because this page is public.
+
+## Labs
+
+Add `lab: "name"` to a station to show one. Each lab was written for one project, so a new project usually needs a new lab.
+
+| Name | What it does | Where the numbers come from |
+|---|---|---|
+| `hoist` | Sizes motor, rope, drum, and gear reduction | Generic example, not Alder Dam values |
+| `mission` | Simulates the cube robot | Constants in the TME 441 milestone 4 README |
+| `hook` | Hand calculated stress in the hook | TME 341 report, equations 1 to 6 |
+| `gears` | Three planetary stages, 80:1 | Real total ratio and input, example stage split |
+| `inspection` | Chart of the 28 inspected features | TME 345 inspection sheet |
+| `sound` | Scope and synthesized tones | TME 311 band levels, illustration only |
+| `flume` | Live 2D flow around the breakwater shapes | Simulation, not lab data |
 
 ## Every field a station can use
 
@@ -69,7 +94,7 @@ Put the PDF in `assets`, then set `resume: "assets/Isaac_Waithaka_Resume.pdf",` 
 | `specs` | `[["Reduction", "80:1"]]` | Two column spec table |
 | `figures` | see above | Images with captions |
 | `placeholder` | `"Photos are coming."` | Dashed empty frame for photos you will add later |
-| `scope` | `true` | Shows the interactive scope (built for the acoustic project) |
+| `lab` | `"hook"` | Shows an interactive lab (list above) |
 | `cards` | `[{ tag, title, text, status }]` | Grid of small project cards |
 | `entries` | `[{ when, title, org, text, list }]` | Dated rows for education or jobs |
 | `groups` | `[{ title, text }]` | Two column skill grid |
@@ -77,9 +102,9 @@ Put the PDF in `assets`, then set `resume: "assets/Isaac_Waithaka_Resume.pdf",` 
 
 ## Machine drawings
 
-`gantry`, `hook`, `gearbox`, `mill`, `printer`, `flume`, `bench`, `desk`, `toolboard`, `locker`, `door`, `crate`
+`gantry`, `robot`, `hook`, `gearbox`, `mill`, `printer`, `flume`, `bench`, `desk`, `toolboard`, `locker`, `door`, `crate`
 
-Any other name falls back to `crate`. New drawings go in `js/scene.js`; ask Claude to draw one (for example a wind turbine nacelle or an electrolyzer stack).
+Any other name falls back to `crate`. Each machine is drawn twice, in `js/bay3d.js` and `js/scene.js`; ask Claude to draw one (for example a wind turbine nacelle or an electrolyzer stack).
 
 ## Publish changes
 
@@ -94,4 +119,5 @@ GitHub Pages serves this repo directly, so any change on the main branch is live
 1. Hyphens appear only inside standard names and file names (AGMA 2001-D04, 3/8-16 UNC), where removing them would make them wrong.
 2. Fonts are Barlow, Barlow Condensed, and B612 Mono, stored in `assets/fonts` under the SIL Open Font License.
 3. The pendant Stop button turns all animation off. The site also follows the visitor's reduced motion setting.
-4. The scope in the acoustic project is an illustration of the finding, labeled as such, not the raw recording.
+4. The 3D view uses three.js (MIT License), stored in `js/vendor`, so nothing loads from other sites.
+5. The 3D shop and labs were built with AI assistance (Claude), as the footer says.
