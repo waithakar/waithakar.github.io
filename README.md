@@ -18,6 +18,9 @@ The site is a 3D machine shop at night with an overhead crane. Every project or 
 | `js/bay3d.js` | The 3D shop and its machines | Only to add a new 3D machine |
 | `js/scene.js` | The flat drawing and the small station icons | Only to add a new flat machine |
 | `js/labs.js` | The interactive labs, including their numbers and notes | Only to change a lab |
+| `js/diagrams.js` | The vector engineering drawings | Only to change a drawing |
+| `js/part3d.js` | The 3D part viewer | Only to add a new 3D part |
+| `js/boot.js`, `js/resume.js` | Saved light and view settings, and the resume layout | No |
 | `js/app.js` | Builds the page and runs the crane | No |
 
 To preview on your computer, double click `index.html`. It opens in your browser with no setup.
@@ -95,6 +98,9 @@ Add `lab: "name"` to a station to show one. Each lab was written for one project
 | `figures` | see above | Images with captions |
 | `placeholder` | `"Photos are coming."` | Dashed empty frame for photos you will add later |
 | `lab` | `"hook"` | Shows an interactive lab (list above) |
+| `story` | `{ title, intro, steps: [{ src, alt, title, text }] }` | Numbered picture steps above the lab (see `hook`) |
+| `diagrams` | `["mission", "search"]` | Drawings from `js/diagrams.js`: `mission`, `search`, `align`, `tip`, `spool`, `grip`. Add `diagramsTitle` and `diagramsNote` for the heading |
+| `part` | `{ name: "hook", still, alt, caption }` | A 3D part visitors can turn. `still` is the picture shown where 3D is not available |
 | `cards` | `[{ tag, title, text, status }]` | Grid of small project cards |
 | `entries` | `[{ when, title, org, text, list }]` | Dated rows for education or jobs |
 | `groups` | `[{ title, text }]` | Two column skill grid |
@@ -113,6 +119,20 @@ GitHub Pages serves this repo directly, so any change on the main branch is live
 1. On github.com, open the repo and click **Add file**, then **Upload files**.
 2. Drag in the changed files, keeping the same folders (`content.js` at the top, images inside `assets`).
 3. Click **Commit changes**.
+
+## Check before you publish
+
+1. Double click `index.html` and scroll to what you changed. A blank page nearly always means a missing comma or quote in `content.js`.
+2. Look at it once on a phone width (narrow the browser window).
+3. Photos: no faces, name tags, addresses, or student ID numbers. Export a fresh JPG rather than uploading the phone original, because originals can carry the GPS location where they were taken.
+4. Do not post Tacoma Public Utilities drawings or the capstone model until the team and TPU have cleared them.
+5. If something breaks after publishing, open the repo's **Commits** page on GitHub, open the bad commit, and use **Revert**.
+
+## Security
+
+1. Everything here is public, including the history. Never commit passwords, API keys, or private documents. Deleting a file later does not remove it from the history.
+2. Each page has a Content Security Policy line near the top that only allows scripts, images, and fonts from this site. If you add something hosted elsewhere, such as a YouTube video, it will be blocked until that line allows it.
+3. The site has no forms, no cookies, and no tracking. It only remembers the light and view settings in the visitor's own browser.
 
 ## Notes
 

@@ -26,6 +26,9 @@
   var motion = !rmq.matches;
   root.dataset.motion = motion ? 'on' : 'off';
 
+  var parts = [], hasGL = root.dataset.gl === 'on', saver = !!(navigator.connection && navigator.connection.saveData);
+  var box = $('#viewer'), boxImg = $('#viewer img'), boxDraw = $('#viewer .draw-host'), boxCap = $('#viewer p');
+
   /* lights */
   var lights = $('#lights');
   function setTheme(t) {
@@ -65,7 +68,7 @@
   function figure(f) {
     var cap = f.caption ? '<figcaption>' + f.caption + '</figcaption>' : '';
     if (f.images) {
-      return '<figure><div class="mat strip">' + f.images.map(function (im) {
+      return '<figure><div class="mat strip' + (f.images.length < 4 ? ' n' + f.images.length : '') + (f.cover ? ' photos' : '') + '">' + f.images.map(function (im) {
         return zoom(im);
       }).join('') + '</div>' + cap + '</figure>';
     }
@@ -73,7 +76,22 @@
     return '<figure' + (f.half ? ' class="half' + (f.cover ? ' cover' : '') + '"' : '') + '><div class="mat">' + zoom(f, f.caption) + '</div>' + cap + '</figure>';
   }
   function zoom(im, cap) {
-    return '<button type="button" class="zoom" data-src="' + attr(im.src) + '" data-cap="' + attr(cap || im.alt) + '" aria-label="Enlarge: ' + attr(im.alt) + '"><img src="' + attr(im.src) + '" alt="' + attr(im.alt) + '" loading="lazy"></button>';
+    return '<button type="button" class="zoom" data-src="' + attr(im.src) + '" data-cap="' + attr(String(cap || im.alt).replace(/<[^>]*>/g, '')) + '" aria-label="Enlarge: ' + attr(im.alt) + '"><img src="' + attr(im.src) + '" alt="' + attr(im.alt) + '" loading="lazy"></button>';
+  }
+  /* numbered steps that tell a design story, each with a figure */
+  function story(st) {
+    return '<h3 class="block-h">' + st.title + '</h3>' + (st.intro ? '<p class="block-p">' + st.intro + '</p>' : '') + '<ol class="story">' + st.steps.map(function (p) {
+      return '<li><div class="mat">' + zoom(p, p.text) + '</div><h4>' + p.title + '</h4><p>' + p.text + '</p></li>';
+    }).join('') + '</ol>';
+  }
+  function drawings(s) {
+    var names = s.diagrams.filter(function (k) { return window.Diagrams.names.indexOf(k) >= 0; });
+    return '<h3 class="block-h">' + (s.diagramsTitle || 'Drawings') + '</h3>' + (s.diagramsNote ? '<p class="block-p">' + s.diagramsNote + '</p>' : '') + '<div class="sheets">' + names.map(function (k) {
+      return '<figure><button type="button" class="zoom draw" data-diagram="' + attr(k) + '" aria-label="Enlarge: ' + attr(window.Diagrams.title(k)) + '">' + window.Diagrams.svg(k) + '</button><figcaption><strong>' + window.Diagrams.title(k) + '</strong> ' + window.Diagrams.caption(k) + '</figcaption></figure>';
+    }).join('') + '</div>';
+  }
+  function partHost(p) {
+    return '<div class="part" data-part="' + attr(p.name) + '" data-label="' + attr(p.alt) + '"><div class="part-stage"><img src="' + attr(p.still) + '" alt="' + attr(p.alt) + '" loading="lazy"></div><div class="lab-row part-ctl"></div><p class="part-note">' + p.caption + '</p></div>';
   }
   function mini(name) {
     var m = window.Bay.machine(name);
@@ -82,18 +100,18 @@
   function station(s, i) {
     var figs = s.figures && s.figures.length;
     var para = (s.text || []).map(function (p) { return '<p>' + p + '</p>'; }).join('');
-    var lead = s.lab ? '<div class="lead">' + para + '</div><div class="lab-host" data-lab="' + attr(s.lab) + '"></div>' : '';
+    var lead = s.lab ? '<div class="lead">' + para + '</div>' + (s.story ? story(s.story) : '') + '<div class="lab-host" data-lab="' + attr(s.lab) + '"></div>' : '';
     if (s.contact && D.photo) para = '<img class="me" src="' + attr(D.photo) + '" alt="' + attr(D.name) + '" loading="lazy">' + para;
     var copy = (s.lab ? '' : para) +
       (s.listTitle ? '<h3>' + s.listTitle + '</h3>' : '') + list(s.list) +
       (s.note ? '<p class="note">' + s.note + '</p>' : '') +
       (figs ? specTable(s.specs, s.title + ', key numbers') : '');
-    var side = (figs ? '<div class="figs">' + s.figures.map(figure).join('') + '</div>' : specTable(s.specs, s.title + ', key numbers')) +
+    var side = (s.part ? partHost(s.part) : '') + (figs ? '<div class="figs">' + s.figures.map(figure).join('') + '</div>' : specTable(s.specs, s.title + ', key numbers')) +
       (s.placeholder ? '<p class="slot">' + s.placeholder + '</p>' : '');
     var body = (copy || side)
       ? '<div class="st-body' + (copy && side ? '' : ' solo') + '">' + (copy ? '<div class="copy">' + copy + '</div>' : '') + (side ? '<div class="side">' + side + '</div>' : '') + '</div>'
       : '';
-    var extras = '';
+    var extras = s.diagrams ? drawings(s) : '';
     if (s.cards) {
       extras += '<div class="cards">' + s.cards.map(function (c) {
         return '<article class="card">' + (c.status ? '<p class="status">' + c.status + '</p>' : '') +
@@ -237,6 +255,7 @@
     motion = !motion;
     stopUI();
     window.Labs.refresh();
+    parts.forEach(function (v) { v.kick(); });
   });
   var tuck = $('#pdT');
   tuck.addEventListener('click', function () {
@@ -247,6 +266,7 @@
   });
 
   document.addEventListener('keydown', function (e) {
+    if (box.open) return;
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     var t = e.target, tag = t && t.tagName;
     if (tag === 'INPUT' || tag === 'VIDEO' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
@@ -352,7 +372,13 @@
 
   /* 3D shop: loaded after the page is usable, with the flat drawing as the fallback */
   var viewBtn = $('#viewBtn'), loading = false;
-  function load(src, ok, bad) { var e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = bad; document.head.appendChild(e); }
+  var asked = {};
+  function load(src, ok, bad) {
+    asked[src] = asked[src] || new Promise(function (yes, no) {
+      var e = document.createElement('script'); e.src = src; e.onload = yes; e.onerror = function () { delete asked[src]; e.remove(); no(); }; document.head.appendChild(e);
+    });
+    asked[src].then(ok, bad);
+  }
   function flat() {
     if (shop) { shop.dispose(); shop = null; }
     root.dataset.view = '2d'; bay.classList.remove('ready'); viewBtn.textContent = '3D view'; loading = false; measure();
@@ -371,6 +397,7 @@
     if (window.Bay3D) make();
     else load('js/vendor/three.min.js', function () { load('js/bay3d.js', make, flat); }, flat);
   }
+  viewBtn.hidden = !hasGL;
   viewBtn.addEventListener('click', function () {
     var to3 = root.dataset.view !== '3d';
     try { localStorage.setItem('bay-view', to3 ? '3d' : '2d'); } catch (e) {}
@@ -378,11 +405,37 @@
   });
   if (root.dataset.view === '3d') setTimeout(solid, 30); else flat();
 
+  /* parts you can turn: the still picture stays unless the viewer loads */
+  $$('.part').forEach(function (el) {
+    if (!hasGL || saver || !('IntersectionObserver' in window)) return;
+    var stagePart = $('.part-stage', el), still = $('img', stagePart), ctl = $('.part-ctl', el);
+    new IntersectionObserver(function (en, ob) {
+      if (!en[en.length - 1].isIntersecting) return;
+      ob.disconnect();
+      load('js/vendor/three.min.js', function () { load('js/part3d.js', build, function () {}); }, function () {});
+    }, { rootMargin: '500px' }).observe(el);
+    function build() {
+      var v;
+      try { v = window.Part3D.create(stagePart, el.dataset.part, el.dataset.label + '. Drag or use the arrow keys to turn it.', function () { return motion; }); } catch (e) { return; }
+      still.hidden = true; parts.push(v);
+      v.canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); v.dispose(); ctl.textContent = ''; still.hidden = false; });
+      function add(text, on) { var b = document.createElement('button'); b.type = 'button'; b.className = 'lab-btn'; b.textContent = text; b.addEventListener('click', function () { on(b); v.kick(); }); ctl.appendChild(b); return b; }
+      v.part.views.forEach(function (w) { add(w[0], function () { v.view(w); }); });
+      v.part.toggles.forEach(function (t) {
+        add(t[0], function (b) { var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); t[1](on); }).setAttribute('aria-pressed', 'false');
+      });
+    }
+  });
+
   /* click a figure to enlarge it */
-  var box = $('#viewer'), boxImg = $('#viewer img'), boxCap = $('#viewer p');
   document.addEventListener('click', function (e) {
     var z = e.target.closest && e.target.closest('.zoom');
-    if (z && box.showModal) { boxImg.src = z.dataset.src; boxImg.alt = z.dataset.cap; boxCap.textContent = z.dataset.cap; box.showModal(); }
+    if (!z || !box.showModal) return;
+    var k = z.dataset.diagram;
+    boxImg.hidden = !!k; boxDraw.innerHTML = k ? window.Diagrams.svg(k) : '';
+    if (!k) { boxImg.src = z.dataset.src; boxImg.alt = z.dataset.cap; }
+    boxCap.textContent = k ? window.Diagrams.caption(k) : z.dataset.cap;
+    box.showModal();
   });
   box.addEventListener('click', function (e) { if (e.target !== boxImg) box.close(); });
 })();

@@ -162,7 +162,7 @@
     }).join('');
 
     var svg =
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Machine shop elevation with an overhead crane above ' + n + ' stations">' +
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Machine shop elevation with an overhead crane above ' + n + ' stations">' +
       '<defs><pattern id="haz" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
       '<rect width="6" height="12" class="haz-a"/><rect x="6" width="6" height="12" class="haz-b"/></pattern></defs>' +
       '<path class="wall" d="' + wall + '"/>' +

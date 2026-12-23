@@ -45,7 +45,7 @@ window.SITE = {
   ],
 
   // Footer title block. Bump the revision letter when you make a big update.
-  revision: "D, December 2026",
+  revision: "E, December 2026",
   footnote: "Figures are from my course reports and team repositories. The 3D shop and the interactive labs on this page were built with AI assistance (Claude).",
 
   stations: [
@@ -98,7 +98,7 @@ window.SITE = {
         ["3 of 3", "cubes cleared, up from 1 of 3 earlier the same day"],
         ["0.3°", "heading error over 150 cm, down from about 4°"],
         ["0.8°", "mean aim error over 12 tags"],
-        ["40 ms", "wheel speed rise time, down from 250 ms"]
+        ["40 ms", "wheel speed rise time from rest to 800 ticks/s, down from 250"]
       ],
       text: [
         "Two to four tagged cubes sit in a 150 x 150 cm pen. The robot has to find each one with a camera, pick it up, carry it past the nearest wall, turn it upside down, and drive back to where it started, with nobody touching it.",
@@ -127,7 +127,10 @@ window.SITE = {
         { src: "assets/robot-front.jpg", alt: "Front view of the forklift with string spool, carriage, and jaws", caption: "Front: spool, carriage, and jaws.", half: true, cover: true },
         { src: "assets/robot-top.jpg", alt: "Top view of the robot with the Arduino Mega, breadboard, and camera", caption: "Top: Mega, breadboard, and camera.", half: true, cover: true },
         { src: "assets/robot-hc05.jpg", alt: "HC-05 Bluetooth module mounted under the chassis", caption: "HC-05 module for wireless driving and uploads.", half: true, cover: true }
-      ]
+      ],
+      diagramsTitle: "How it works, in six drawings",
+      diagramsNote: "Redrawn from our team's milestone 3 and 4 reports. Tap one to enlarge it.",
+      diagrams: ["mission", "search", "align", "tip", "spool", "grip"]
     },
 
     {
@@ -147,14 +150,35 @@ window.SITE = {
       text: [
         "The hook is the load path between a patient lift's boom and the sling, hung between two 0.5 in pins 4 in apart. It had to carry 500 lbf with a safety factor of 2 and stay stiffer than 1,000 lbf/in, cut from 0.25 in nylon, aluminum, or acrylic plate."
       ],
+      story: {
+        title: "From notebook to final shape",
+        intro: "The first three steps are photos of our team's notebook pages.",
+        steps: [
+          { src: "assets/hook-sketch-cut.jpg", alt: "Hand sketch of the lower half of the hook, cut at mid height, with the 500 lb load, the internal forces, and the depth h marked", title: "Cut it where it works hardest", text: "The load line runs 1 in from the inner edge, so the cut section carries a pull and a bending moment together." },
+          { src: "assets/hook-sketch-section.jpg", alt: "Hand sketch of the hook's 0.5 inch thick cross section showing tension on the inner edge and compression on the outer edge", title: "Find the worst edge", text: "Pull and bending add up on the inner edge and partly cancel on the outer one. The inner edge sets the design." },
+          { src: "assets/hook-notebook.jpg", alt: "Notebook page of hand calculations ending with h equals 0.6129 inches from MATLAB", title: "Write it with one unknown", text: "Stress goes in terms of the section depth h, set equal to 22.5 ksi, which is half the yield strength." },
+          { src: "assets/hook-matlab-h.jpg", alt: "MATLAB plot of the stress function crossing zero at h equals 0.613 inches", title: "Solve for the depth", text: "A MATLAB root finder gives h = 0.613 in, the smallest depth that meets the limit by hand calculation." },
+          { src: "assets/hook-mesh.jpg", alt: "SolidWorks mesh of the hook with a hinge fixture at the top hole and the load on the lower seat", title: "Check it with FEA", text: "Hinged at the top hole, 500 lbf on the seat. FEA read 24.9 ksi against 22.5 by hand, 10.7% higher, so h went up to 0.67 in." },
+          { src: "assets/hook-fea-stress.jpg", alt: "Von Mises stress plot of the final hook under 500 lbf", title: "Confirm the final shape", text: "Peak stress drops to 22.12 ksi, still on the inner curve where the hand calculation put it. Safety factor 2.03." }
+        ]
+      },
       lab: "hook",
+      part: {
+        name: "hook",
+        still: "assets/hook-iso.jpg",
+        alt: "3D model of the final lift hook",
+        caption: "The final hook, 5.07 in tall, rebuilt from our dimensioned drawing and shown as two 0.25 in plates. Drag to turn it."
+      },
       list: [
         "Treated the critical section as a tie plus a beam in bending and solved for its depth with a MATLAB root finder (h = 0.613 in).",
         "Ran the same geometry in SolidWorks Simulation: 24.9 ksi against 22.5 ksi by hand, a 10.7% gap we traced to the curved, irregular section. Raised h to 0.67 in to keep the safety factor.",
-        "Removed material from low stress regions across four concepts, then checked waterjet tolerances, cut edge quality, and nesting on 1/4 in 6061 plate."
+        "Removed material from low stress regions across four concepts, then looked at how waterjet tolerance, cut edge quality, and nesting on 1/4 in 6061 plate would affect a real part."
       ],
+      note: "These numbers come from hand calculations and FEA. The hook was not load tested, so a physical pull test is the next step.",
       specs: [
         ["Safety factor (von Mises)", "2.03 (2.0 required)"],
+        ["Yield strength used", "45 ksi, 6061-T6, from the report"],
+        ["Peak stress at 500 lbf", "22.12 ksi (FEA)"],
         ["Stiffness", "17,325 lbf/in (1,000 required)"],
         ["Mass", "0.18 lbm, down 38% from 0.29"],
         ["Hand calculation vs FEA", "10.7% difference"],
@@ -170,8 +194,6 @@ window.SITE = {
           ],
           caption: "Team concepts 1 to 4. Concept 4 tapers so the section is deepest where the moment peaks."
         },
-        { src: "assets/hook-fea-stress.jpg", alt: "Von Mises stress plot of the final hook under 500 lbf", caption: "Von Mises stress, final design, 500 lbf. Peak on the inner curve, where hand calculations predicted.", half: true },
-        { src: "assets/hook-matlab-h.jpg", alt: "MATLAB plot of the stress function crossing zero at h equals 0.613 inches", caption: "MATLAB root finding for the section depth h.", half: true },
         { src: "assets/hook-drawing.jpg", alt: "Dimensioned front and side views of the final hook", caption: "Final design, 0.50 in thick.", half: true },
         { src: "assets/hook-displacement.jpg", alt: "Displacement plot of the final hook under 500 lbf", caption: "Vertical displacement at 500 lbf, used for the stiffness check.", half: true }
       ]
@@ -271,6 +293,8 @@ window.SITE = {
         "Next step: more trials, and pairing audio with accelerometer data to tie each band to an axis of motion."
       ],
       figures: [
+        { src: "assets/acoustic-spectrogram-15.jpg", alt: "Spectrogram of the 15 percent infill print, 80 seconds long, with frequent thin vertical streaks", caption: "15% infill, sound over time. Each vertical streak is a sudden move, such as a travel or a retraction." },
+        { src: "assets/acoustic-spectrogram-80.jpg", alt: "Spectrogram of the 80 percent infill print, 43 seconds long, with fewer vertical streaks and steady horizontal bands", caption: "80% infill. Fewer streaks and steadier horizontal bands, because the head spends more time on long infill passes. The two clips differ in length." },
         { src: "assets/acoustic-octave-15.jpg", alt: "One third octave band levels at 15 percent infill", caption: "1/3 octave band levels, 15% infill.", half: true },
         { src: "assets/acoustic-octave-80.jpg", alt: "One third octave band levels at 80 percent infill with a tall 315 hertz band", caption: "80% infill. The 315 Hz band rises to the top.", half: true }
       ]
@@ -297,12 +321,27 @@ window.SITE = {
         "Stated the limits plainly: steady laminar flow is not waves, so the next steps are a wave flume, image based wake measurements, and CFD."
       ],
       figures: [
-        { src: "assets/flow-semicircle.jpg", alt: "Dye splitting around a yellow semicircular model", caption: "Semicircle: flow splits and recirculates inside the curve.", half: true, cover: true },
-        { src: "assets/flow-quarter-top.jpg", alt: "Dye around a quarter circle model with the curve at the top", caption: "Quarter circle, curve up: a compact swirl near the top.", half: true, cover: true },
-        { src: "assets/flow-arc.jpg", alt: "Dye lines following an arc shaped face", caption: "Arc end: flow stays attached and turns gradually.", half: true, cover: true },
-        { src: "assets/flow-quarter-bottom.jpg", alt: "Dye around a quarter circle model with the curve at the bottom", caption: "Quarter circle, curve down: the disturbance moves down.", half: true, cover: true },
-        { src: "assets/flow-bumps.jpg", alt: "Dye over a sloped face with bumps", caption: "Bumps: small disturbances spread along the face.", half: true, cover: true },
-        { src: "assets/flow-cuts.jpg", alt: "Dye over a sloped face with rounded cuts", caption: "Cut faces: similar spread, turned downward.", half: true, cover: true }
+        { cover: true, caption: "Semicircle: flow splits above and below, and swirls inside the curve.", images: [
+          { src: "assets/cad-semicircle.jpg", alt: "CAD model of the semicircular breakwater" },
+          { src: "assets/flow-semicircle.jpg", alt: "Dye splitting around a yellow semicircular model" }
+        ] },
+        { cover: true, caption: "Arc end: flow stays attached and turns gradually.", images: [
+          { src: "assets/cad-arc.jpg", alt: "CAD model of the arc end breakwater" },
+          { src: "assets/flow-arc.jpg", alt: "Dye lines following an arc shaped face" }
+        ] },
+        { cover: true, caption: "Quarter circle, run both ways up. Flipping it moves the disturbance from the top to the bottom.", images: [
+          { src: "assets/cad-quarter.jpg", alt: "CAD model of the quarter circle breakwater" },
+          { src: "assets/flow-quarter-top.jpg", alt: "Dye around the quarter circle model with the curve at the top" },
+          { src: "assets/flow-quarter-bottom.jpg", alt: "Dye around the quarter circle model with the curve at the bottom" }
+        ] },
+        { cover: true, caption: "Bumps: small disturbances spread along the face.", images: [
+          { src: "assets/cad-bumps.jpg", alt: "CAD model of a sloped breakwater covered in half round bumps" },
+          { src: "assets/flow-bumps.jpg", alt: "Dye over a sloped face with bumps" }
+        ] },
+        { cover: true, caption: "Cut faces: a similar spread, turned downward.", images: [
+          { src: "assets/cad-cuts.jpg", alt: "CAD model of a sloped breakwater with rounded cuts" },
+          { src: "assets/flow-cuts.jpg", alt: "Dye over a sloped face with rounded cuts" }
+        ] }
       ]
     },
 

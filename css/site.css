@@ -429,3 +429,50 @@ figure video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0
   .station { padding: 24px 0; break-inside: avoid-page; }
   .st-plate { position: static; }
 }
+
+/* design story, drawings, and the part viewer */
+.block-h { margin: 44px 0 6px; font-size: 1.55rem; font-weight: 600; }
+.block-p { max-width: 68ch; margin: 0; color: var(--muted); }
+.story { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; margin: 18px 0 0; padding: 0; list-style: none; counter-reset: step; }
+.story li { counter-increment: step; }
+.story .mat { border: 1px solid var(--hair); }
+.story .zoom img { height: 250px; object-fit: contain; }
+.story h4 { margin: 12px 0 4px; font: 600 1.28rem/1.15 var(--font-plate); }
+.story h4::before { content: counter(step) "  "; color: var(--dim); white-space: pre; }
+.story p { margin: 0; font-size: .97rem; line-height: 1.5; }
+.sheets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.sheets figcaption strong { display: block; margin-bottom: 3px; color: var(--chalk); font: 600 1.18rem/1.2 var(--font-plate); }
+.zoom.draw { padding: 10px; }
+.dg { display: block; width: 100%; height: auto; color: var(--chalk); }
+.dg path, .dg rect, .dg circle { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.dg .t { stroke: var(--muted); stroke-width: 1; opacity: .75; }
+.dg .d { stroke: var(--dim); } .dg .w { stroke-width: 4; }
+.dg .f { stroke: var(--force); stroke-width: 2; }
+.dg .h { stroke: none; fill: currentColor; } .dg .h.t { fill: var(--muted); } .dg .h.d { fill: var(--dim); } .dg .h.f { fill: var(--force); }
+.dg .p { fill: var(--bay); } .dg .bg { fill: var(--bay-2); } .dg .ink { fill: currentColor; }
+.dg .y { fill: var(--safety); stroke: var(--chalk); }
+.dg .dash { stroke-dasharray: 5 4; }
+.dg text { fill: var(--chalk); font: 400 13px var(--font-body); }
+.dg .m { text-anchor: middle; } .dg .e { text-anchor: end; } .dg .b { font-weight: 500; } .dg .c { fill: var(--muted); } .dg .on { fill: var(--on-safety); font-weight: 500; }
+:root { --force: #ff8574; } :root[data-theme="light"] { --force: #b8352c; }
+.strip.n2 { grid-template-columns: 1fr 1fr; } .strip.n3 { grid-template-columns: repeat(3, 1fr); }
+.strip.photos img { height: 170px; object-fit: cover; }
+.strip.photos .zoom:first-child img { object-fit: contain; }
+.part { border: 1px solid #35424c; border-top: 4px solid #f2c230; border-radius: 6px; background: #0f151a; color: #c9d2d8; }
+.part-stage { height: 420px; }
+.part-stage canvas { display: block; cursor: grab; touch-action: pan-y; }
+.part-stage canvas:active { cursor: grabbing; }
+.part-stage img { width: 100%; height: 100%; object-fit: contain; }
+.part-stage img[hidden], .viewer img[hidden] { display: none; }
+.part-ctl { padding: 0 16px; }
+.part-note { padding: 14px 16px 16px; color: #a7b2bb; font-size: .9rem; line-height: 1.5; }
+.part :focus-visible { outline-color: #fff; }
+.viewer .dg { width: min(1000px, 88vw); max-height: 76vh; }
+@media (max-width: 860px) { .story { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+  .sheets { grid-template-columns: 1fr; }
+  .strip.n3 { grid-template-columns: 1fr 1fr; } .strip.n3 .zoom:first-child { grid-column: span 2; }
+  .part-stage { height: 360px; }
+}
+@media (max-width: 520px) { .story { grid-template-columns: 1fr; } }
+@media print { .part { display: none; } }
